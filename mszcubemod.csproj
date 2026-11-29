@@ -1,9 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <RootNamespace>mszcubemod</RootNamespace>
     <AssemblyName>Zerocraft</AssemblyName>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 		<LangVersion>14</LangVersion>
@@ -61,8 +62,9 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 	
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="xcopy &quot;$(SolutionDir)blocks&quot; &quot;$(GamePath)\Mods\Zerocraft\&quot; /E /I /Y" />
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(DeployOnBuild)' == 'true'">
+		<Error Condition="'$(GamePath)' == '' Or !Exists('$(GamePath)')" Text="Set GamePath to an existing game installation or disable DeployOnBuild." />
+		<Exec Command="xcopy &quot;$(MSBuildProjectDirectory)\blocks&quot; &quot;$(GamePath)\Mods\Zerocraft\&quot; /E /I /Y" />
 		<Exec Command="copy &quot;$(TargetPath)&quot; &quot;$(GamePath)/Mods/&quot;" />
 	</Target>
 

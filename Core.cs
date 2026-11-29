@@ -1,4 +1,4 @@
-﻿using InventoryFramework;
+using InventoryFramework;
 using MelonLoader;
 using MelonLoader.Utils;
 using mszcubemod.Components;

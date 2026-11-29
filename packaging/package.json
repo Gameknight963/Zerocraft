@@ -1,0 +1,31 @@
+{
+  "name": "Zerocraft",
+  "namespace": "gameknight963",
+  "community": "miside-zero",
+  "website": "https://github.com/Gameknight963/Zerocraft",
+  "description": "Adds Minecraft-style building to MiSide Zero using InventoryFramework.",
+  "projects": [
+    "mszcubemod.csproj"
+  ],
+  "versionSource": "Properties/AssemblyInfo.cs",
+  "versionPattern": "MelonInfo\\([^,]+,\\s*\"[^\"]+\",\\s*\"(\\d+\\.\\d+\\.\\d+)\"",
+  "readme": "packaging/README.md",
+  "dependencies": [
+    "LavaGang-MelonLoader-0.7.3",
+    "gameknight963-InventoryFramework-2.0.0"
+  ],
+  "files": [
+    {
+      "source": "bin/Release/net472/Zerocraft.dll",
+      "destination": "Mods/Zerocraft.dll"
+    },
+    {
+      "source": "blocks",
+      "destination": "Mods/Zerocraft",
+      "extensions": [
+        ".png",
+        ".json"
+      ]
+    }
+  ]
+}
